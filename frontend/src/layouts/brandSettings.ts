@@ -9,7 +9,7 @@ export interface BrandSettings {
 
 export function brandFrom(settings: SiteSettings | undefined): BrandSettings {
   return {
-    wordmark: settings?.brand_wordmark?.trim() || 'ashley',
+    wordmark: settings?.brand_wordmark?.trim() || 'Ashley Malate',
     logo: settings?.logo ?? null,
     siteName: settings?.site_name ?? 'Ashley da Amena Mario Malate',
   }

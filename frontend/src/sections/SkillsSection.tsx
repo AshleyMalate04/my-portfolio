@@ -1,46 +1,58 @@
-import { Reveal } from '../components/motion/Reveal'
+import { useState } from 'react'
 import { SectionHeader } from '../components/ui/SectionHeader'
+import { TechLogo } from '../components/ui/TechLogo'
 import { useLocale } from '../i18n/context'
 import type { SkillCategory } from '../lib/api/types'
 import { sectionIds } from '../routes/paths'
 
-/** Competências por área, sobre fundo ameixa. Sem barras nem percentagens. */
+/**
+ * Todas as tecnologias à vista, com o logótipo. Escolher uma área destaca as que lhe pertencem,
+ * sem esconder as outras. Sem barras nem percentagens.
+ */
 export function SkillsSection({ categories }: { categories: SkillCategory[] }) {
   const { locale, t } = useLocale()
+  const [selected, setSelected] = useState<string | null>(null)
 
   return (
     <section
       id={sectionIds[locale].skills}
       aria-labelledby="skills-title"
-      className="relative scroll-mt-20 bg-band py-12 text-band-ink sm:py-16"
+      className="scroll-mt-12 bg-surface py-20 sm:py-28"
     >
       <div className="mx-auto max-w-content px-4 sm:px-6">
-        <SectionHeader title={t.skills.title} id="skills-title" tone="dark" />
+        <SectionHeader title={t.skills.title} id="skills-title" />
 
-        <ul className="grid gap-px overflow-hidden rounded-card bg-band-line sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category, i) => (
-            <Reveal
-              as="li"
-              from="scale"
-              key={category.slug}
-              delay={(i % 3) * 0.07}
-              className="bg-band p-6 sm:p-8 transition-colors hover:bg-band-raised"
-            >
-              <h3 className="font-display text-xl font-bold">{category.name}</h3>
-              {category.description && <p className="mt-2 text-sm text-band-muted">{category.description}</p>}
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    title={skill.description ?? undefined}
-                    className="rounded-pill border border-band-line px-3 py-1.5 text-sm transition-transform duration-fast hover:scale-105 hover:border-highlight hover:text-highlight"
-                  >
-                    {skill.name}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
+        {categories.length > 1 && (
+          <div role="group" aria-label={t.skills.filter} className="mt-8 flex flex-wrap gap-x-7 gap-y-1">
+            {categories.map((category) => (
+              <button
+                key={category.slug}
+                type="button"
+                aria-pressed={selected === category.slug}
+                onClick={() => setSelected(selected === category.slug ? null : category.slug)}
+                className="min-h-11 text-lg text-ink-muted decoration-accent decoration-[3px] underline-offset-8 transition-colors duration-fast hover:text-ink aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:underline"
+              >
+                {category.name}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-4 sm:gap-x-11 sm:gap-y-6">
+          {categories.flatMap((category) =>
+            category.skills.map((skill) => {
+              const dimmed = selected !== null && selected !== category.slug
+              return (
+                <li
+                  key={`${category.slug}-${skill.name}`}
+                  className={`flex items-center gap-2.5 font-display text-[clamp(1.15rem,2vw,1.6rem)] leading-tight font-bold tracking-[-0.02em] transition-opacity duration-base ${dimmed ? 'opacity-20' : ''}`}
+                >
+                  <TechLogo slug={skill.technology?.slug} className="size-[0.95em]" />
+                  <span>{skill.name}</span>
+                </li>
+              )
+            }),
+          )}
         </ul>
       </div>
     </section>

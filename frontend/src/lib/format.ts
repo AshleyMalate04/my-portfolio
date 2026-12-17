@@ -69,3 +69,15 @@ export function initialsOf(name: string): string {
   const last = words.length > 1 ? (words[words.length - 1]?.[0] ?? '') : ''
   return `${first}${last}`.toUpperCase()
 }
+
+/** Separa "SISAEP-UPM — Sistema de Submissão…" em nome e descrição, para o nome poder respirar. */
+export function splitTitle(title: string): { name: string; detail: string | null } {
+  const [name = title, ...rest] = title.split(/\s+[—–|]\s+/)
+  return { name, detail: rest.join(', ') || null }
+}
+
+/** "+258876604934" → "+258 87 660 4934". Outros formatos ficam como foram escritos. */
+export function formatPhone(phone: string): string {
+  const match = /^\+?258(\d{2})(\d{3})(\d{4})$/.exec(phone.replace(/\s/g, ''))
+  return match ? `+258 ${match[1]} ${match[2]} ${match[3]}` : phone
+}

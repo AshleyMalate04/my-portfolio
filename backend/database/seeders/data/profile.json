@@ -1,0 +1,61 @@
+{
+    "full_name": "Ashley da Amena Mario Malate",
+    "display_name": "Ashley Malate",
+    "headline": {
+        "en": "Full-stack developer",
+        "pt": "Programadora Full-Stack"
+    },
+    "short_bio": {
+        "en": "I'm Ashley Malate. I design and build websites and web systems for companies, associations and universities.",
+        "pt": "Sou a Ashley Malate. Desenho e programo sites e sistemas web para empresas, associações e universidades."
+    },
+    "long_bio": {
+        "en": "Hi, I'm Ashley, a final-year Computer Science undergraduate at Universidade Pedagógica de Maputo, specialising in Systems Development Engineering.\n\nI have a strong interest in Software Engineering and in solutions that address real problems. I want to deepen what I know about backend, frontend, databases and service integration by working on real projects with other professionals.\n\nIn the long term, I aim to provide technical leadership and develop solutions with a positive impact.",
+        "pt": "Olá, sou a Ashley, finalista da Licenciatura em Informática na Universidade Pedagógica de Maputo, com especialização em Engenharia de Desenvolvimento de Sistemas.\n\nTenho um forte interesse pela Engenharia de Software e por soluções que respondam a problemas reais. Quero aprofundar o que sei em backend, frontend, bases de dados e integração de serviços, a trabalhar em projectos reais e com outros profissionais.\n\nA longo prazo, pretendo liderar tecnicamente projectos e desenvolver soluções com impacto positivo."
+    },
+    "hero_phrases": {
+        "en": [
+            "I make software that makes sense the first time."
+        ],
+        "pt": [
+            "Faço software que se percebe à primeira."
+        ]
+    },
+    "interests": {
+        "en": [
+            "Web and mobile application development",
+            "Software Engineering",
+            "Frontend Development",
+            "Backend Development",
+            "REST API Development and Integration",
+            "Relational Databases",
+            "Database Modelling and Optimisation",
+            "Software Architecture",
+            "Systems Analysis and Design",
+            "Service Integration",
+            "Interface Design and Prototyping",
+            "Application Security",
+            "Process Automation",
+            "Emerging Technologies and Innovation"
+        ],
+        "pt": [
+            "Desenvolvimento de aplicações web e móveis",
+            "Engenharia de Software",
+            "Desenvolvimento Frontend",
+            "Desenvolvimento Backend",
+            "Construção e integração de APIs REST",
+            "Bases de dados relacionais",
+            "Modelação e optimização de bases de dados",
+            "Arquitectura de software",
+            "Análise e concepção de sistemas",
+            "Integração de serviços",
+            "Desenho de interfaces e prototipagem",
+            "Segurança de aplicações",
+            "Automatização de processos",
+            "Novas tecnologias e inovação"
+        ]
+    },
+    "location": "Maputo, Moçambique",
+    "availability_status": "open_to_opportunities",
+    "show_availability": false
+}

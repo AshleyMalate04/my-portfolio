@@ -177,7 +177,7 @@ function SettingsForm({ settings }: { settings: SettingsPayload }) {
             multiline
             rows={2}
             maxLength={160}
-            help="Ex.: Cada bom sistema começa com uma boa conversa."
+            help="Ex.: Tem um projecto em mente? Escreva-me."
           />
           <TranslatableField
             name="primary_cta_label"

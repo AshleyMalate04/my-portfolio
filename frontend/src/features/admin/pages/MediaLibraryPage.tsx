@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Copy, ExternalLink, LoaderCircle, Replace, Trash2, Upload } from 'lucide-react'
 import { useId, useRef, useState, type DragEvent } from 'react'
+import { Zoomable } from '../../../components/ui/Zoomable'
 import { adminApi, adminKeys } from '../../../lib/api/admin'
 import { ApiError } from '../../../lib/api/client'
 import { describeUsage } from '../labels'
@@ -80,7 +81,7 @@ export function MediaLibraryPage() {
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`mb-6 rounded-2xl border-2 border-dashed p-6 text-center text-sm transition-colors ${
+        className={`mb-6 rounded-[1.5rem] border-2 border-dashed p-6 text-center text-sm transition-colors ${
           dragging ? 'border-accent bg-accent/5' : 'border-ink/15 text-ink-muted'
         }`}
       >
@@ -124,7 +125,7 @@ export function MediaLibraryPage() {
         </EmptyState>
       ) : (
         <>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {media.data.data.map((item) => (
               <li key={item.id}>
                 <button
@@ -229,7 +230,13 @@ function MediaDetail({
     <Dialog open onClose={onClose} size="lg" title={media.original_name}>
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <MediaThumb media={media} className="aspect-[4/3] rounded-xl" />
+          {media.kind === 'image' ? (
+            <Zoomable images={[{ url: media.url, alt: media.alt?.pt }]} className="w-full rounded-xl">
+              <MediaThumb media={media} className="aspect-[4/3]" />
+            </Zoomable>
+          ) : (
+            <MediaThumb media={media} className="aspect-[4/3] rounded-xl" />
+          )}
           <dl className="mt-3 grid grid-cols-2 gap-1 text-xs text-ink-muted">
             <dt>Tipo</dt>
             <dd>{media.mime_type}</dd>

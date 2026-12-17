@@ -55,65 +55,40 @@ function HomeContent({ data }: { data: HomeData }) {
       : null,
   })
 
-  // Secções de papel alternam o fundo para não se fundirem quando ficam seguidas.
-  // Faixas escuras (competências, contacto) já contrastam e não entram nesta conta.
-  const paperSections = (['about', 'projects', 'services', 'process', 'testimonials'] as const).filter(
-    (key) => visible[key],
-  )
-  const surface = (key: (typeof paperSections)[number]) =>
-    paperSections.indexOf(key) % 2 === 0 ? ('alt' as const) : ('base' as const)
-
   return (
     <>
-      {profile && (
-        <HeroSection
-          profile={profile}
-          hasProjects={visible.projects && data.projects.total > 0}
-          showContact={visible.contact}
-        />
-      )}
+      {profile && <HeroSection profile={profile} hasProjects={visible.projects} showContact={visible.contact} />}
       {visible.skills && (
         <TechMarquee items={data.skills.flatMap((category) => category.skills.map((skill) => skill.name))} />
       )}
-      {visible.about && profile && (
-        <AboutSection profile={profile} education={data.journey.education} surface={surface('about')} />
-      )}
+      {visible.projects && <ProjectsSection data={data} />}
+      {visible.about && profile && <AboutSection profile={profile} education={data.journey.education} />}
+      {visible.services && <ServicesSection services={data.services} showContact={visible.contact} />}
       {visible.skills && <SkillsSection categories={data.skills} />}
-      {visible.projects && <ProjectsSection data={data} surface={surface('projects')} />}
-      {visible.services && (
-        <ServicesSection services={data.services} showContact={visible.contact} surface={surface('services')} />
-      )}
-      {visible.process && <ProcessSection steps={data.process_steps} surface={surface('process')} />}
       {/* Percurso: oculto por agora. Para voltar a mostrar, descomente esta linha e o import no topo
           (e a entrada "journey" do menu em layouts/PublicLayout.tsx).
-      {visible.journey && <JourneySection journey={data.journey} surface="alt" />}
+      {visible.journey && <JourneySection journey={data.journey} />}
       */}
-      {visible.testimonials && (
-        <TestimonialsSection testimonials={data.testimonials} surface={surface('testimonials')} />
-      )}
+      {visible.process && <ProcessSection steps={data.process_steps} />}
+      {visible.testimonials && <TestimonialsSection testimonials={data.testimonials} />}
       {visible.contact && <ContactSection profile={profile} socialLinks={data.social_links} settings={settings} />}
     </>
   )
 }
 
-/** Esqueleto com as proporções do hero, para evitar saltos de layout enquanto os dados chegam. */
+/** Esqueleto com as proporções da abertura, para evitar saltos de layout enquanto os dados chegam. */
 function HomeSkeleton() {
   const { t } = useLocale()
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="mx-auto grid max-w-content gap-12 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-12"
-    >
+    <div role="status" aria-live="polite">
       <span className="sr-only">{t.states.loading}</span>
-      <div aria-hidden="true" className="space-y-6 lg:col-span-7">
-        <div className="h-4 w-40 animate-pulse rounded-pill bg-ink/10" />
-        <div className="h-32 w-3/4 animate-pulse rounded-card bg-ink/10 sm:h-44" />
-        <div className="h-6 w-1/2 animate-pulse rounded-pill bg-ink/10" />
-        <div className="h-20 w-full animate-pulse rounded-card bg-ink/5" />
+      <div aria-hidden="true" className="hero -mt-22 bg-accent lg:bg-transparent">
+        <div className="mx-auto flex min-h-[inherit] max-w-content flex-col justify-end gap-6 px-4 pb-12 sm:px-6 lg:justify-center lg:pb-0">
+          <div className="h-48 max-w-lg rounded-card bg-ink/5 sm:h-64" />
+          <div className="h-16 max-w-md rounded-card bg-ink/5" />
+        </div>
       </div>
-      <div aria-hidden="true" className="aspect-[4/5] w-full animate-pulse rounded-[2rem] bg-ink/10 lg:col-span-5" />
     </div>
   )
 }

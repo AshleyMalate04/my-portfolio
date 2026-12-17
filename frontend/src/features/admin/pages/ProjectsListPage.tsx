@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowDown, ArrowUp, Eye, Pencil, Plus, Star, Trash2 } from 'lucide-react'
 import { useId } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { Zoomable } from '../../../components/ui/Zoomable'
 import { adminApi, adminKeys } from '../../../lib/api/admin'
 import { pt } from '../collections/values'
 import { MediaThumb } from '../media/MediaPicker'
@@ -68,6 +69,16 @@ export function ProjectsListPage() {
   // A ordem manual só se aplica à lista completa (sem pesquisa, filtro ou várias páginas).
   const canReorder = !q && !status && list.data?.meta.last_page === 1
 
+  // O site mostra na página inicial os três primeiros publicados, por esta mesma ordem.
+  const onHome = new Set(
+    canReorder
+      ? projects
+          .filter((project) => project.publication_status === 'published')
+          .slice(0, 3)
+          .map((project) => project.id)
+      : [],
+  )
+
   const move = (index: number, direction: -1 | 1) => {
     const ids = projects.map((project) => project.id)
     const target = index + direction
@@ -94,7 +105,7 @@ export function ProjectsListPage() {
     <>
       <PageHeader
         title="Projectos"
-        description="Só os projectos publicados aparecem no site. Destaques surgem primeiro."
+        description="Só os publicados aparecem no site, com os destaques primeiro. Os três primeiros surgem na página inicial."
         actions={
           <Link to="/admin/projectos/novo" className={adminButton.primary}>
             <Plus aria-hidden="true" className="size-4" />
@@ -163,17 +174,26 @@ export function ProjectsListPage() {
                     </div>
                   )}
                   {project.cover ? (
-                    <MediaThumb media={project.cover} className="size-14 shrink-0 rounded-lg" />
+                    <Zoomable
+                      images={[{ url: project.cover.url, alt: pt(project.title) }]}
+                      label={pt(project.title)}
+                      className="w-28 shrink-0 rounded-xl sm:w-36"
+                    >
+                      <MediaThumb media={project.cover} className="aspect-video [&_img]:object-top" />
+                    </Zoomable>
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-ink font-display text-xl font-bold text-ink-inverse"
+                      className="flex aspect-video w-28 shrink-0 items-center justify-center rounded-xl bg-accent font-display text-2xl font-extrabold text-coffee-950 sm:w-36"
                     >
                       {pt(project.title).charAt(0)}
                     </span>
                   )}
                   <div className="min-w-0">
-                    <Link to={`/admin/projectos/${project.id}`} className="block truncate font-medium hover:underline">
+                    <Link
+                      to={`/admin/projectos/${project.id}`}
+                      className="block truncate font-display text-lg font-bold hover:underline"
+                    >
                       {pt(project.title)}
                     </Link>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -184,6 +204,7 @@ export function ProjectsListPage() {
                         <Badge tone="butter">{projectStatusLabels[project.project_status]}</Badge>
                       )}
                       {project.is_featured && <Badge tone="coral">Destaque</Badge>}
+                      {onHome.has(project.id) && <Badge tone="lavender">Na página inicial</Badge>}
                       <span className="font-mono text-xs text-ink-muted">/{project.slug}</span>
                     </div>
                   </div>
@@ -195,7 +216,8 @@ export function ProjectsListPage() {
                     onChange={(value) =>
                       update.mutate({ id: project.id, body: { publication_status: value ? 'published' : 'draft' } })
                     }
-                    label={project.publication_status === 'published' ? 'Publicado' : 'Rascunho'}
+                    label={`Publicar ${pt(project.title)}`}
+                    hideLabel
                   />
                   <button
                     type="button"

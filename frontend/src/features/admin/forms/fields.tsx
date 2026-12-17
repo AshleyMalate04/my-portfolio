@@ -120,8 +120,9 @@ export function SelectField({
   emptyLabel,
 }: BaseProps & { options: { value: string | number; label: string }[]; emptyLabel?: string }) {
   const id = useId()
+  // Controlado, para mostrar o valor certo mesmo quando as opções só chegam depois (ex.: categorias).
+  const { field } = useController({ name })
   const {
-    register,
     formState: { errors },
   } = useFormContext()
   const error = errorAt(errors, name)
@@ -134,7 +135,8 @@ export function SelectField({
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={inputStyle}
-          {...register(name)}
+          {...field}
+          value={field.value ?? ''}
         >
           {emptyLabel !== undefined && <option value="">{emptyLabel}</option>}
           {options.map((option) => (
@@ -280,7 +282,7 @@ export function FormSection({
   return (
     <section className="grid gap-6 border-b border-line py-8 first:pt-0 last:border-b-0 lg:grid-cols-[16rem_1fr]">
       <div>
-        <h2 className="font-display text-lg font-bold">{title}</h2>
+        <h2 className="font-display text-2xl leading-tight font-extrabold tracking-[-0.02em]">{title}</h2>
         {description && <p className="mt-1 text-sm text-ink-muted">{description}</p>}
       </div>
       <div className="grid min-w-0 gap-5">{children}</div>

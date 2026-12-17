@@ -2,7 +2,6 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useId } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { RevealLine } from '../../components/motion/Reveal'
 import { FilterChips } from '../../components/projects/FilterChips'
 import { QueryState } from '../../components/QueryState'
 import { useSeo } from '../../components/seo/useSeo'
@@ -45,7 +44,7 @@ export function ProjectsPage() {
   })
 
   useSeo({
-    title: `${t.projects.pageTitle} — Ashley da Amena Mario Malate`,
+    title: `${t.projects.pageTitle} | Ashley Malate`,
     description: t.seo.projectsDescription,
     locale,
     alternates: Object.fromEntries(locales.map((code) => [code, paths.projects(code)])) as Record<Locale, string>,
@@ -65,17 +64,13 @@ export function ProjectsPage() {
 
   return (
     <>
-      <div className="border-b border-line bg-surface-alt">
-        <div className="mx-auto max-w-content px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
-          <span aria-hidden="true" className="mb-4 block h-1 w-12 rounded-full bg-accent" />
-          <header className="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
-            <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-tight font-extrabold tracking-tight lg:col-span-8">
-              <RevealLine>
-                {t.projects.pageTitle}
-                <span className="text-accent">.</span>
-              </RevealLine>
+      <div className="bg-surface">
+        <div className="mx-auto max-w-content px-4 pt-10 sm:px-6 sm:pt-16">
+          <header className="mb-10">
+            <h1 className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
+              {t.projects.pageTitle}
             </h1>
-            <p className="text-base text-ink-muted sm:text-lg lg:col-span-5 lg:col-start-8">{t.projects.pageIntro}</p>
+            <p className="mt-5 text-lg text-ink-muted sm:text-xl">{t.projects.pageIntro}</p>
           </header>
 
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -115,7 +110,7 @@ export function ProjectsPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-content px-4 pt-10 pb-16 sm:px-6 sm:pt-12">
+      <div className="mx-auto max-w-content px-4 pt-10 pb-24 sm:px-6 sm:pt-12">
         <QueryState query={projects}>
           {(page) =>
             page.data.length === 0 ? (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { paths, translatePath } from '../routes/paths'
-import { formatMonthYear, formatPeriod, initialsOf, isSafeUrl, whatsappUrl } from './format'
+import { formatMonthYear, formatPeriod, formatPhone, initialsOf, isSafeUrl, splitTitle, whatsappUrl } from './format'
 
 describe('format helpers', () => {
   it('formats dates only when they exist', () => {
@@ -26,6 +26,16 @@ describe('format helpers', () => {
     expect(whatsappUrl('+258 84 000 0000')).toBe('https://wa.me/258840000000')
     expect(whatsappUrl('123')).toBeNull()
     expect(initialsOf('Ashley da Amena Mario Malate')).toBe('AM')
+  })
+
+  it('separates the project name from its description', () => {
+    expect(splitTitle('SIVO ADEMO — Sistema de Votação')).toEqual({ name: 'SIVO ADEMO', detail: 'Sistema de Votação' })
+    expect(splitTitle('SISAEP-UPM')).toEqual({ name: 'SISAEP-UPM', detail: null })
+  })
+
+  it('groups Mozambican phone numbers and leaves others untouched', () => {
+    expect(formatPhone('+258840000000')).toBe('+258 84 000 0000')
+    expect(formatPhone('840 000 000')).toBe('840 000 000')
   })
 })
 

@@ -30,6 +30,12 @@ class IntersectionObserverStub {
 Object.defineProperty(window, 'IntersectionObserver', { writable: true, value: IntersectionObserverStub })
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 Element.prototype.scrollIntoView = vi.fn()
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true
+}
+HTMLDialogElement.prototype.close = function () {
+  this.open = false
+}
 
 afterEach(() => {
   cleanup()

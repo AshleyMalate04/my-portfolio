@@ -85,7 +85,7 @@ export function Dialog({ open, title, onClose, children, footer, size = 'md', de
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className={`relative flex max-h-[100dvh] w-full flex-col overflow-hidden bg-surface shadow-card outline-none sm:max-h-[90dvh] sm:rounded-2xl ${widths[size]}`}
+        className={`relative flex max-h-[100dvh] w-full flex-col overflow-hidden bg-surface shadow-card outline-none sm:max-h-[90dvh] sm:rounded-[1.75rem] ${widths[size]}`}
       >
         <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div>

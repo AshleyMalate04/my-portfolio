@@ -5,6 +5,8 @@ import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react
 import { adminApi } from '../../../lib/api/admin'
 import { ApiError } from '../../../lib/api/client'
 import { queryKeys } from '../../../lib/api/queryKeys'
+import { Rings } from '../../../components/ui/Rings'
+import { Monogram } from '../../../layouts/Brand'
 import { ThemeSwitcher } from '../../../theme/ThemeSwitcher'
 import { PasswordInput } from '../ui/PasswordInput'
 import { adminButton, inputStyle } from '../ui/styles'
@@ -17,12 +19,14 @@ function AuthLayout({ title, children }: { title: string; children: ReactNode })
 
   return (
     <main className="grid min-h-dvh lg:grid-cols-2">
-      <div aria-hidden="true" className="relative hidden overflow-hidden bg-band lg:block">
-        <div className="absolute -top-24 -right-24 size-96 rounded-full bg-accent" />
-        <div className="absolute bottom-16 left-16 size-40 bg-butter-300" />
-        <div className="absolute inset-0 bg-[radial-gradient(rgb(183_160_217/0.35)_1.5px,transparent_1.5px)] bg-[size:24px_24px]" />
-        <p className="absolute bottom-16 left-64 font-display text-6xl font-extrabold text-band-ink">
-          ashley<span className="text-accent">.</span>
+      <div
+        aria-hidden="true"
+        className="relative isolate m-4 hidden flex-col justify-between overflow-hidden rounded-[2.75rem] bg-accent p-14 text-coffee-950 lg:flex"
+      >
+        <Rings className="top-[34%] left-[68%] -z-10 w-[40rem] -translate-x-1/2 -translate-y-1/2 text-coffee-950/35" />
+        <Monogram className="size-16 [&_circle]:fill-coffee-950 [&_path]:fill-mango-500" />
+        <p className="font-display text-7xl leading-[0.95] font-extrabold tracking-[-0.035em] text-coffee-950">
+          Ashley Malate
         </p>
       </div>
       <div className="relative flex items-center justify-center px-5 py-12">
@@ -30,10 +34,8 @@ function AuthLayout({ title, children }: { title: string; children: ReactNode })
           <ThemeSwitcher />
         </div>
         <div className="w-full max-w-sm">
-          <p className="font-display text-2xl font-extrabold lg:hidden">
-            ashley<span className="text-accent">.</span>
-          </p>
-          <h1 className="mt-6 font-display text-3xl font-extrabold tracking-tight">{title}</h1>
+          <Monogram className="size-14 lg:hidden" />
+          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-[-0.03em]">{title}</h1>
           {children}
         </div>
       </div>

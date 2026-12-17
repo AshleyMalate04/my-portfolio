@@ -315,10 +315,10 @@ Porque é que cada uma importa neste projecto:
 php artisan key:generate
 sudo chown -R www-data:www-data storage bootstrap/cache
 sudo chmod -R ug+rwX storage bootstrap/cache
-sudo chown deploy:www-data .env && sudo chmod 640 .env
+sudo chown deploy:www-data .env && sudo chmod 640 .env     # em AWS: use ubuntu:www-data (o utilizador "deploy" não existe)
 
 sudo -u www-data php artisan migrate --force --seed
-sudo -u www-data php artisan storage:link
+php artisan storage:link        # SEM sudo: a pasta public/ pertence ao seu utilizador, o www-data não consegue criar o atalho
 sudo -u www-data php artisan admin:create
 sudo -u www-data php artisan config:cache
 sudo -u www-data php artisan route:cache
@@ -459,7 +459,8 @@ server {
 }
 
 server {
-    listen 443 ssl http2 default_server;
+    listen 443 ssl default_server;
+    http2 on;                  # Nginx >= 1.25.1 (Ubuntu 26.04). Na 24.04 (Nginx 1.24) apague esta linha e use "listen 443 ssl http2 default_server;"
     server_name SEU_IP;
 
     ssl_certificate     /etc/letsencrypt/live/SEU_IP/fullchain.pem;

@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { PageTransition } from '../components/motion/Reveal'
-import { ScrollProgress } from '../components/motion/ScrollProgress'
 import { useHomeData, visibleSections } from '../hooks/useHomeData'
+import { useActiveSection } from '../hooks/useActiveSection'
 import { useScrollManagement } from '../hooks/useScrollManagement'
 import { useLocale } from '../i18n/context'
 import { LocaleProvider } from '../i18n/LocaleContext'
 import type { Locale } from '../i18n/locales'
-import { paths } from '../routes/paths'
+import { paths, sectionIds } from '../routes/paths'
 import { brandFrom } from './brandSettings'
 import { SiteHeader, type NavItem } from './SiteHeader'
 
@@ -48,15 +48,29 @@ function PublicShell() {
   useScrollManagement(MAIN_ID)
 
   // A navegação só lista secções com conteúdo publicado.
-  const items: NavItem[] = [
+  const entries: NavItem[] = [
+    { key: 'top', label: t.nav.home, to: paths.section(locale, 'top') },
+    { key: 'projects', label: t.nav.projects, to: paths.section(locale, 'projects') },
     { key: 'about', label: t.nav.about, to: paths.section(locale, 'about') },
-    { key: 'skills', label: t.nav.skills, to: paths.section(locale, 'skills') },
-    { key: 'projects', label: t.nav.projects, to: paths.projects(locale) },
     { key: 'services', label: t.nav.services, to: paths.section(locale, 'services') },
+    { key: 'skills', label: t.nav.skills, to: paths.section(locale, 'skills') },
     // Percurso oculto por agora (a secção está comentada em pages/public/HomePage.tsx).
     // { key: 'journey', label: t.nav.journey, to: paths.section(locale, 'journey') },
     { key: 'contact', label: t.nav.contact, to: paths.section(locale, 'contact') },
-  ].filter((item) => !home.data || visible[item.key as keyof typeof visible])
+  ]
+  const items = entries.filter((item) => item.key === 'top' || !home.data || visible[item.key])
+
+  // Na página inicial assinala a secção visível; nas páginas de projectos, a entrada "Projectos".
+  const onHome = pathname === paths.home(locale)
+  const activeId = useActiveSection(
+    items.map((item) => sectionIds[locale][item.key]),
+    onHome,
+  )
+  const activeKey = onHome
+    ? (items.find((item) => sectionIds[locale][item.key] === activeId)?.key ?? null)
+    : pathname.startsWith(paths.projects(locale))
+      ? 'projects'
+      : null
 
   const ctaTo = visible.contact ? paths.section(locale, 'contact') : null
 
@@ -69,8 +83,13 @@ function PublicShell() {
         {t.skipToContent}
       </a>
 
-      <ScrollProgress />
-      <SiteHeader items={items} ctaTo={ctaTo} ctaLabel={settings?.primary_cta_label} brand={brand} />
+      <SiteHeader
+        items={items}
+        activeKey={activeKey}
+        ctaTo={ctaTo}
+        ctaLabel={settings?.primary_cta_label}
+        brand={brand}
+      />
 
       <main id={MAIN_ID} tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
         <PageTransition id={pathname}>

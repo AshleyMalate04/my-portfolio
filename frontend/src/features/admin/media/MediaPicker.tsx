@@ -124,7 +124,7 @@ export function MediaThumb({
 }) {
   if (media.kind === 'document') {
     return (
-      <span className={`flex flex-col items-center justify-center gap-1 bg-lavender-300/30 text-plum-950 ${className}`}>
+      <span className={`flex flex-col items-center justify-center gap-1 bg-sand-300/30 text-coffee-950 ${className}`}>
         <FileText aria-hidden="true" className="size-8" />
         <span className="font-mono text-[0.65rem] uppercase">PDF</span>
       </span>

@@ -4,7 +4,7 @@ import type { HomeData, Profile, Project, ProjectSummary } from '../lib/api/type
 export const profileFixture: Profile = {
   full_name: 'Ashley da Amena Mario Malate',
   display_name: 'Ashley da Amena Mario Malate',
-  headline: 'Estudante de Informática e desenvolvedora de software',
+  headline: 'Programadora Full-Stack',
   short_bio: 'Apresentação curta de teste.',
   long_bio: null,
   hero_phrases: [],

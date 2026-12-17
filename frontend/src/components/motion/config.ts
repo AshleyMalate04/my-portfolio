@@ -1,22 +1,8 @@
-/** Curvas, durações e intensidades partilhadas — evita valores soltos nas secções. */
+/** Curva e durações partilhadas. O site quase não se mexe: só entradas curtas e discretas. */
 export const motionEase = [0.16, 1, 0.3, 1] as const
 
 export const motionDuration = {
-  fast: 0.28,
-  base: 0.6,
-  slow: 0.9,
-  hero: 1.05,
-} as const
-
-export const motionDistance = {
-  sm: 22,
-  md: 40,
-  lg: 56,
-} as const
-
-export const typewriterTiming = {
-  typeMs: 46,
-  deleteMs: 26,
-  holdMs: 1700,
-  gapMs: 320,
+  fast: 0.24,
+  base: 0.5,
+  slow: 0.8,
 } as const

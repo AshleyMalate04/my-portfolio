@@ -1,18 +1,22 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
-import { Reveal, RevealLine } from '../../components/motion/Reveal'
+import { NextProject } from '../../components/projects/NextProject'
+import { projectImages } from '../../components/projects/projectImages'
+import { ProjectShots } from '../../components/projects/ProjectShots'
 import { QueryState } from '../../components/QueryState'
 import { useSeo } from '../../components/seo/useSeo'
-import { ProjectArtwork } from '../../components/ui/ProjectArtwork'
+import { BrowserFrame } from '../../components/ui/BrowserFrame'
+import { LaptopFrame } from '../../components/ui/LaptopFrame'
 import { ResponsiveImage } from '../../components/ui/ResponsiveImage'
-import { StatusBadge } from '../../components/ui/StatusBadge'
+import { Rings } from '../../components/ui/Rings'
+import { TechLogo } from '../../components/ui/TechLogo'
+import { Zoomable } from '../../components/ui/Zoomable'
 import { buttonStyles } from '../../components/ui/styles'
 import { useLocale } from '../../i18n/context'
 import { locales, type Locale } from '../../i18n/locales'
-import { interpolate } from '../../i18n/messages'
-import { formatPeriod, hostnameOf, isSafeUrl } from '../../lib/format'
+import { isSafeUrl, splitTitle } from '../../lib/format'
 import { publicApi } from '../../lib/api/public'
 import { queryKeys } from '../../lib/api/queryKeys'
 import type { Project } from '../../lib/api/types'
@@ -39,7 +43,7 @@ function PublicProjectDetail({ project }: { project: Project }) {
   const { locale } = useLocale()
 
   useSeo({
-    title: `${project.seo.title ?? project.title} — Ashley da Amena Mario Malate`,
+    title: `${project.seo.title ?? project.title} | Ashley Malate`,
     description: project.seo.description,
     locale,
     alternates: Object.fromEntries(locales.map((code) => [code, paths.project(code, project.slug)])) as Record<
@@ -64,204 +68,196 @@ function PublicProjectDetail({ project }: { project: Project }) {
   return <ProjectDetail project={project} />
 }
 
+const MAX_FEATURES = 6
+const VISIBLE_PARAGRAPHS = 2
+
 /**
- * Conteúdo da página de um projecto. Também usado na pré-visualização do backoffice
- * (modo "preview"), onde não há ligações para fora do painel.
+ * Conteúdo da página de um projecto: o essencial numa leitura curta. Também usado na pré-visualização
+ * do backoffice (modo "preview"), onde não há ligações para fora do painel.
  */
 export function ProjectDetail({ project, preview = false }: { project: Project; preview?: boolean }) {
   const { locale, t } = useLocale()
-  const period = formatPeriod(project.started_at, project.ended_at, false, locale, t.project.current)
+  const { name, detail } = splitTitle(project.title)
   const links = [
     isSafeUrl(project.demo_url) && { href: project.demo_url, label: t.projects.demo },
     isSafeUrl(project.repository_url) && { href: project.repository_url, label: t.projects.repository },
-  ].filter((link): link is { href: string; label: string } => Boolean(link))
+  ].filter((link) => link !== false)
+  const about = project.description ?? project.solution ?? project.problem
+  const features = project.features.slice(0, MAX_FEATURES)
 
-  // Só as secções com conteúdo publicado.
-  const narrative: { key: string; title: string; content: string | null }[] = [
-    { key: 'description', title: t.project.overview, content: project.description },
-    { key: 'problem', title: t.project.context, content: project.problem },
-    { key: 'objective', title: t.project.objective, content: project.objective },
-    { key: 'solution', title: t.project.solution, content: project.solution },
-    { key: 'contribution', title: t.project.contribution, content: project.contribution },
-    { key: 'challenges', title: t.project.challenges, content: project.challenges },
-    { key: 'results', title: t.project.results, content: project.results },
-  ].filter((block) => block.content)
+  const images = projectImages(project)
+  const [first, second] = images
 
   return (
-    <article className="pb-24">
-      <header className="mx-auto max-w-content px-4 pt-8 sm:px-6 sm:pt-12">
-        {!preview && (
-          <Link
-            to={paths.projects(locale)}
-            className="group inline-flex min-h-11 items-center gap-2 text-sm text-ink-muted hover:text-ink"
+    <article>
+      <div className="mx-auto max-w-[94rem] px-3 pt-2 sm:px-6">
+        <header className="on-accent relative isolate overflow-hidden rounded-[1.75rem] bg-mango-200 text-coffee-950 sm:rounded-[2.75rem]">
+          {!first && (
+            <Rings className="top-1/2 left-[88%] -z-10 w-[40rem] -translate-x-1/2 -translate-y-1/2 text-mango-500" />
+          )}
+          <div
+            className={`mx-auto grid max-w-content items-center gap-x-12 gap-y-12 px-5 py-8 sm:px-10 sm:py-12 lg:py-14 ${first ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' : 'lg:min-h-[26rem]'}`}
           >
-            <ArrowLeft aria-hidden="true" className="size-4 transition-transform group-hover:-translate-x-1" />
-            {t.project.back}
-          </Link>
-        )}
-
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink-muted">
-          {project.category && <span>{project.category.name}</span>}
-          <span>
-            <StatusBadge status={project.project_status} />
-          </span>
-        </div>
-
-        <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight font-extrabold tracking-tight text-balance lg:col-span-7">
-            <RevealLine>{project.title}</RevealLine>
-          </h1>
-          {project.summary && (
-            <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:col-span-5">{project.summary}</p>
-          )}
-        </div>
-      </header>
-
-      <Reveal className="mx-auto mt-12 max-w-content px-4 sm:px-6">
-        <div
-          className="aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-band shadow-card"
-          style={{ viewTransitionName: `project-cover-${project.slug}` }}
-        >
-          {project.cover ? (
-            <ResponsiveImage
-              media={project.cover}
-              priority
-              sizes="(min-width: 1200px) 1152px, 100vw"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <ProjectArtwork slug={project.slug} title={project.title} className="h-full w-full" />
-          )}
-        </div>
-      </Reveal>
-
-      <div className="mx-auto mt-16 grid max-w-content gap-14 px-4 sm:px-6 lg:grid-cols-12">
-        <aside className="lg:col-span-4">
-          <dl className="grid gap-6 rounded-card bg-surface-raised p-6 shadow-card sm:grid-cols-2 lg:sticky lg:top-24 lg:grid-cols-1">
-            {period && <Meta label={t.project.period}>{period}</Meta>}
-            {project.project_status && (
-              <Meta label={t.project.status}>{t.projects.status[project.project_status]}</Meta>
-            )}
-            {project.category && <Meta label={t.project.category}>{project.category.name}</Meta>}
-            {project.technologies.length > 0 && (
-              <Meta label={t.project.technologies}>
-                <ul className="mt-1 flex flex-wrap gap-1.5">
-                  {project.technologies.map((technology) => (
-                    <li key={technology.slug} className="rounded-pill bg-ink/5 px-2.5 py-1 text-xs font-medium">
-                      {technology.name}
-                    </li>
-                  ))}
-                </ul>
-              </Meta>
-            )}
-            {links.length > 0 && (
-              <Meta label={t.project.links}>
-                <ul className="mt-1 grid gap-1">
-                  {links.map((link) => (
+            <div>
+              {!preview && (
+                <Link
+                  to={paths.projects(locale)}
+                  className="mb-6 inline-flex min-h-11 items-center gap-2 font-medium hover:underline lg:mb-10"
+                >
+                  <ArrowLeft aria-hidden="true" className="size-4" />
+                  {t.project.back}
+                </Link>
+              )}
+              <h1 className="text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
+                {name}
+              </h1>
+              {detail && <p className="mt-4 max-w-[32rem] text-xl leading-snug font-semibold">{detail}</p>}
+              {project.summary && <p className="mt-4 max-w-[27rem] leading-relaxed">{project.summary}</p>}
+              {links.length > 0 && (
+                <ul className="mt-7 flex flex-wrap gap-3">
+                  {links.map((link, i) => (
                     <li key={link.href}>
                       <a
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1 font-medium text-accent-ink hover:underline"
+                        className={
+                          i === 0
+                            ? buttonStyles.onAccent
+                            : `${buttonStyles.base} border border-coffee-950/40 hover:border-coffee-950`
+                        }
                       >
                         {link.label}
-                        <span className="font-mono text-xs text-ink-muted">{hostnameOf(link.href)}</span>
                         <ArrowUpRight aria-hidden="true" className="size-4" />
                       </a>
                     </li>
                   ))}
                 </ul>
-              </Meta>
-            )}
-          </dl>
-        </aside>
+              )}
+            </div>
 
-        <div className="space-y-14 lg:col-span-8">
-          {narrative.map((block) => (
-            <Reveal key={block.key} as="section">
-              <h2 className="font-display text-2xl font-bold tracking-tight">{block.title}</h2>
-              <div className="mt-4 space-y-4 text-lg leading-relaxed text-ink-muted">
-                {block.content!.split(/\n{2,}/).map((paragraph, p) => (
-                  <p key={p}>{paragraph}</p>
-                ))}
+            {first && (
+              <div className={`relative mx-auto w-full max-w-[38rem] ${second ? 'pt-[13%]' : ''}`}>
+                <Rings className="top-1/2 left-1/2 -z-10 w-[136%] -translate-x-1/2 -translate-y-1/2 text-mango-500" />
+                {second && (
+                  <div aria-hidden="true" className="absolute top-0 left-0 w-[64%] -rotate-6">
+                    <BrowserFrame>
+                      <ResponsiveImage
+                        media={second.media}
+                        alt=""
+                        sizes="24rem"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </BrowserFrame>
+                  </div>
+                )}
+                <div className={`relative ${second ? 'ml-auto w-[90%]' : ''}`}>
+                  <LaptopFrame>
+                    <Zoomable images={images} label={name}>
+                      <ResponsiveImage
+                        media={first.media}
+                        priority
+                        alt={first.alt || first.caption || name}
+                        sizes="(min-width: 1024px) 36rem, 90vw"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </Zoomable>
+                  </LaptopFrame>
+                </div>
               </div>
-            </Reveal>
-          ))}
+            )}
+          </div>
+        </header>
+      </div>
 
-          {project.features.length > 0 && (
-            <Reveal as="section">
-              <h2 className="font-display text-2xl font-bold tracking-tight">{t.project.features}</h2>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {project.features.map((feature) => (
-                  <li key={feature} className="flex gap-3 rounded-xl border border-line bg-surface-raised p-4">
-                    <span aria-hidden="true" className="mt-2 size-2 shrink-0 rotate-45 bg-accent" />
-                    {feature}
+      <div className="mx-auto mt-14 grid max-w-content gap-x-16 gap-y-10 px-4 sm:mt-20 sm:px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        {about && (
+          <section>
+            <h2 className={headingStyle}>{t.project.overview}</h2>
+            <About key={project.slug} text={about} />
+          </section>
+        )}
+        <dl className="grid grid-cols-2 content-start gap-x-8 gap-y-6">
+          {project.project_status && <Meta label={t.project.status}>{t.projects.status[project.project_status]}</Meta>}
+          {project.category && <Meta label={t.project.category}>{project.category.name}</Meta>}
+          {project.technologies.length > 0 && (
+            <Meta wide label={t.project.technologies}>
+              <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-3">
+                {project.technologies.map((tech) => (
+                  <li key={tech.slug} className="inline-flex items-center gap-2">
+                    <TechLogo slug={tech.slug} className="size-5" />
+                    {tech.name}
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </Meta>
           )}
-        </div>
+        </dl>
       </div>
 
-      {project.gallery.length > 0 && (
-        <section aria-labelledby="gallery-title" className="mx-auto mt-20 max-w-content px-4 sm:px-6">
-          <h2 id="gallery-title" className="font-display text-2xl font-bold tracking-tight">
-            {t.project.gallery}
-          </h2>
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
-            {project.gallery.map((item, i) => (
-              <Reveal as="li" key={item.media.url} delay={(i % 2) * 0.06}>
-                <figure>
-                  <div className="overflow-hidden rounded-card bg-ink/5">
-                    <ResponsiveImage
-                      media={item.media}
-                      alt={
-                        item.media.alt ??
-                        interpolate(t.project.galleryImage, { index: i + 1, total: project.gallery.length })
-                      }
-                      sizes="(min-width: 640px) 50vw, 100vw"
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  {item.caption && <figcaption className="mt-3 text-sm text-ink-muted">{item.caption}</figcaption>}
-                </figure>
-              </Reveal>
+      {images.length > 1 && (
+        <div className="mx-auto mt-14 max-w-content px-3 sm:mt-20 sm:px-6">
+          <ProjectShots images={images} />
+        </div>
+      )}
+
+      {features.length > 0 && (
+        <section className="mx-auto mt-16 sm:mt-24 max-w-content px-4 sm:px-6">
+          <h2 className={headingStyle}>{t.project.features}</h2>
+          <ul className="mt-6 flex flex-wrap gap-px overflow-hidden rounded-[1.5rem]">
+            {features.map((feature) => (
+              <li
+                key={feature}
+                className={`flex grow basis-full items-center bg-surface-alt px-5 py-4 font-display text-lg leading-snug font-bold sm:min-h-32 sm:basis-[40%] sm:items-end sm:p-6 sm:text-xl ${
+                  // Quatro itens ficam dois a dois; os outros casos, três por linha. A última linha preenche a largura.
+                  features.length === 4 ? '' : 'lg:basis-[30%]'
+                }`}
+              >
+                {feature}
+              </li>
             ))}
           </ul>
         </section>
       )}
 
-      {!preview && <ProjectCta />}
+      {preview ? <div className="h-16" /> : <NextProject slug={project.slug} />}
     </article>
   )
 }
 
-function Meta({ label, children }: { label: string; children: ReactNode }) {
+const headingStyle = 'text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl'
+
+/** Os primeiros parágrafos; o resto abre a pedido. */
+function About({ text }: { text: string }) {
+  const { t } = useLocale()
+  const [open, setOpen] = useState(false)
+  const paragraphs = text.split(/\n{2,}/).filter(Boolean)
+  const shown = open ? paragraphs : paragraphs.slice(0, VISIBLE_PARAGRAPHS)
+
   return (
-    <div>
-      <dt className="text-sm text-ink-muted">{label}</dt>
-      <dd className="mt-1">{children}</dd>
+    <div className="mt-4 max-w-[46rem] space-y-4 text-lg leading-relaxed text-ink-muted">
+      {shown.map((paragraph, i) => (
+        <p key={i}>{paragraph}</p>
+      ))}
+      {paragraphs.length > VISIBLE_PARAGRAPHS && (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="min-h-11 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4"
+        >
+          {open ? t.project.readLess : t.project.readMore}
+        </button>
+      )}
     </div>
   )
 }
 
-function ProjectCta() {
-  const { locale, t } = useLocale()
-
+function Meta({ label, wide = false, children }: { label: string; wide?: boolean; children: ReactNode }) {
   return (
-    <Reveal className="mx-auto mt-24 max-w-content px-4 sm:px-6">
-      <div className="grid gap-6 rounded-[1.75rem] bg-band p-8 text-band-ink sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <p className="font-display text-2xl font-bold sm:text-3xl">{t.project.ctaTitle}</p>
-          <p className="mt-2 text-band-muted">{t.project.ctaBody}</p>
-        </div>
-        <Link to={paths.section(locale, 'contact')} className={buttonStyles.primary}>
-          {t.project.ctaButton}
-          <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
-      </div>
-    </Reveal>
+    <div className={`border-t border-line pt-3 ${wide ? 'col-span-2' : ''}`}>
+      <dt className="text-sm text-ink-muted">{label}</dt>
+      <dd className="mt-1 leading-relaxed font-medium">{children}</dd>
+    </div>
   )
 }

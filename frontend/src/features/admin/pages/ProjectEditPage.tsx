@@ -3,6 +3,8 @@ import { ArrowDown, ArrowLeft, ArrowUp, Eye, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { FormProvider, useController, useForm, useWatch } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router'
+import { TechLogo } from '../../../components/ui/TechLogo'
+import { Zoomable } from '../../../components/ui/Zoomable'
 import { adminApi, adminKeys } from '../../../lib/api/admin'
 import { pt } from '../collections/values'
 import { FormSection, SelectField, SwitchField, TextField, TranslatableField } from '../forms/fields'
@@ -239,29 +241,29 @@ function ProjectEditor({ project }: { project: AdminProject | null }) {
             <SwitchField name="is_featured" label="Destacar na página inicial" />
           </FormSection>
 
-          <FormSection title="Conteúdo" description="Só as secções preenchidas aparecem na página do projecto.">
+          <FormSection title="Página do projecto" description="Só o que estiver preenchido aparece no site.">
             <TranslatableField
               name="summary"
               label="Resumo"
               multiline
               rows={2}
               maxLength={500}
-              help="Aparece nos cartões."
+              help="Aparece nas listas e na abertura da página do projecto."
             />
-            <TranslatableField name="description" label="Descrição detalhada" multiline rows={5} maxLength={10000} />
-            <TranslatableField name="problem" label="Contexto e problema" multiline rows={4} maxLength={5000} />
-            <TranslatableField name="objective" label="Objectivo" multiline rows={3} maxLength={5000} />
-            <TranslatableField name="solution" label="Solução" multiline rows={4} maxLength={5000} />
-            <TranslatableField name="contribution" label="Contribuição pessoal" multiline rows={4} maxLength={5000} />
-            <TranslatableField name="challenges" label="Desafios" multiline rows={3} maxLength={5000} />
-            <TranslatableField name="features" label="Funcionalidades" list rows={5} />
             <TranslatableField
-              name="results"
-              label="Resultados documentados"
+              name="description"
+              label="Sobre o projecto"
               multiline
-              rows={3}
-              maxLength={5000}
-              help="Apenas resultados reais e verificáveis."
+              rows={6}
+              maxLength={10000}
+              help="Separe os parágrafos com uma linha vazia. Os dois primeiros ficam à vista; o resto abre em “Ler mais”."
+            />
+            <TranslatableField
+              name="features"
+              label="O que faz"
+              list
+              rows={6}
+              help="Uma funcionalidade por linha. O site mostra as seis primeiras."
             />
           </FormSection>
 
@@ -269,7 +271,10 @@ function ProjectEditor({ project }: { project: AdminProject | null }) {
             <TechnologyPicker />
           </FormSection>
 
-          <FormSection title="Imagens" description="A capa aparece nos cartões e no topo da página do projecto.">
+          <FormSection
+            title="Imagens"
+            description="A capa aparece nas listas e na abertura da página, com a primeira da galeria por trás. As quatro primeiras da galeria empilham-se ao fazer scroll; as restantes vêem-se ao ampliar."
+          >
             <MediaField
               name="cover_media_id"
               label="Capa"
@@ -294,6 +299,25 @@ function ProjectEditor({ project }: { project: AdminProject | null }) {
           <FormSection title="SEO" description="Por omissão usa o título e o resumo.">
             <TranslatableField name="seo_title" label="Título SEO" maxLength={70} />
             <TranslatableField name="seo_description" label="Descrição SEO" multiline rows={2} maxLength={170} />
+          </FormSection>
+
+          <FormSection
+            title="Registo do projecto"
+            description="Fica guardado aqui e não aparece na página. Sem descrição, o site usa a solução ou o problema."
+          >
+            <TranslatableField name="problem" label="Contexto e problema" multiline rows={4} maxLength={5000} />
+            <TranslatableField name="objective" label="Objectivo" multiline rows={3} maxLength={5000} />
+            <TranslatableField name="solution" label="Solução" multiline rows={4} maxLength={5000} />
+            <TranslatableField name="contribution" label="Contribuição pessoal" multiline rows={4} maxLength={5000} />
+            <TranslatableField name="challenges" label="Desafios" multiline rows={3} maxLength={5000} />
+            <TranslatableField
+              name="results"
+              label="Resultados documentados"
+              multiline
+              rows={3}
+              maxLength={5000}
+              help="Apenas resultados reais e verificáveis."
+            />
           </FormSection>
 
           <FormSection title="Notas internas" description="Nunca aparecem no site.">
@@ -415,10 +439,11 @@ function TechnologyPicker() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggle(technology.id)}
-                  className={`min-h-9 rounded-lg border px-3 font-mono text-xs transition-colors ${
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-pill border px-4 text-sm font-medium transition-colors ${
                     active ? 'border-ink bg-ink text-ink-inverse' : 'border-ink/20 hover:border-ink/50'
                   }`}
                 >
+                  <TechLogo slug={String(technology.slug ?? '')} className="size-4" />
                   {String(technology.name)}
                 </button>
               )
@@ -481,10 +506,21 @@ function Gallery({ project }: { project: AdminProject }) {
           Sem imagens na galeria.
         </p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {images.map((image, index) => (
             <li key={image.id} className={`${cardStyle} overflow-hidden`}>
-              <MediaThumb media={image.media} className="aspect-video" />
+              <Zoomable
+                images={images.map((item) => ({
+                  url: item.media.url,
+                  alt: item.media.alt?.pt,
+                  caption: item.caption?.pt,
+                }))}
+                index={index}
+                label={`${index + 1}`}
+                className="w-full"
+              >
+                <MediaThumb media={image.media} className="aspect-video [&_img]:object-top" />
+              </Zoomable>
               <div className="space-y-2 p-3">
                 <CaptionInput
                   initial={image.caption?.pt ?? ''}

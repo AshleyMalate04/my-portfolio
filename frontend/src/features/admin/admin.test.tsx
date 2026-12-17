@@ -211,6 +211,24 @@ describe('back office', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/admin/projectos/42'))
   })
 
+  it('shows the saved category even when the categories load after the project', async () => {
+    session({
+      'GET /admin/projects/7': {
+        data: { id: 7, slug: 'x', title: { pt: 'X' }, publication_status: 'draft', project_category_id: 4, images: [] },
+      },
+      'GET /admin/project-categories': async () => {
+        await new Promise((resolve) => setTimeout(resolve, 150))
+        return jsonResponse(page([{ id: 4, name: { pt: 'Desenvolvimento Web' } }]))
+      },
+      'GET /admin/technologies': page([]),
+    })
+
+    renderApp('/admin/projectos/7')
+
+    expect(await screen.findByRole('option', { name: 'Desenvolvimento Web' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Categoria')).toHaveValue('4')
+  })
+
   it('warns about usages before deleting a file and then forces the deletion', async () => {
     const deletes: string[] = []
     session({

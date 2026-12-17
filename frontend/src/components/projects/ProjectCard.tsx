@@ -1,145 +1,91 @@
 import { ArrowUpRight } from 'lucide-react'
-import { m, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
-import { Tilt } from '../motion/Parallax'
-import { motionDuration, motionEase } from '../motion/config'
 import { useLocale } from '../../i18n/context'
-import { formatMonthYear, isSafeUrl } from '../../lib/format'
+import { isSafeUrl, splitTitle } from '../../lib/format'
 import type { ProjectSummary } from '../../lib/api/types'
 import { paths } from '../../routes/paths'
 import { ProjectArtwork } from '../ui/ProjectArtwork'
 import { ResponsiveImage } from '../ui/ResponsiveImage'
 import { StatusBadge } from '../ui/StatusBadge'
+import { Zoomable } from '../ui/Zoomable'
 
 interface ProjectCardProps {
   project: ProjectSummary
-  /** Cartão maior, usado no primeiro destaque. */
+  /** Imagem e texto lado a lado, em toda a largura. */
   large?: boolean
   headingLevel?: 'h3' | 'h2'
 }
 
 /**
- * Cartão de projecto. O título é o link principal e cobre o cartão inteiro;
+ * Projecto na lista. O nome é o link principal e cobre o bloco inteiro;
  * demonstração e repositório só aparecem quando existem, por cima dessa área.
  */
 export function ProjectCard({ project, large = false, headingLevel = 'h3' }: ProjectCardProps) {
   const { locale, t } = useLocale()
-  const reduce = useReducedMotion()
   const Heading = headingLevel
-  const year = formatMonthYear(project.started_at, locale)
+  const { name, detail } = splitTitle(project.title)
+  const links = [
+    isSafeUrl(project.demo_url) && { href: project.demo_url, label: t.projects.demo },
+    isSafeUrl(project.repository_url) && { href: project.repository_url, label: t.projects.repository },
+  ].filter((link) => link !== false)
 
   return (
-    <Tilt className="group relative flex h-full flex-col">
-      <article className="relative flex h-full flex-col">
-        <div
-          className="relative overflow-hidden rounded-card bg-band"
-          style={{ viewTransitionName: `project-cover-${project.slug}` }}
+    <article className={`group relative ${large ? 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-12' : ''}`}>
+      <div className="aspect-video overflow-hidden rounded-card border border-line bg-surface-alt">
+        {project.cover ? (
+          <Zoomable images={[project.cover]} label={name}>
+            <ResponsiveImage
+              media={project.cover}
+              alt=""
+              sizes={large ? '(min-width: 1024px) 38rem, 100vw' : '(min-width: 640px) 50vw, 100vw'}
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
+            />
+          </Zoomable>
+        ) : (
+          <ProjectArtwork title={project.title} className="h-full w-full" />
+        )}
+      </div>
+
+      <div className={large ? 'mt-6 lg:mt-0' : 'mt-6'}>
+        <Heading
+          className={`leading-tight font-extrabold tracking-[-0.02em] ${large ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'}`}
         >
-          <m.div
-            className={large ? 'aspect-[2/1]' : 'aspect-video'}
-            {...(reduce
-              ? {}
-              : {
-                  initial: { clipPath: 'inset(0 0 100% 0)' },
-                  whileInView: { clipPath: 'inset(0 0 0% 0)' },
-                  viewport: { once: true, margin: '0px 0px -8% 0px' },
-                  transition: { duration: motionDuration.slow, ease: motionEase },
-                })}
+          <Link
+            to={paths.project(locale, project.slug)}
+            viewTransition
+            className="decoration-accent decoration-[3px] underline-offset-[6px] group-hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none [&:focus-visible]:after:rounded-card [&:focus-visible]:after:outline-3 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-focus"
           >
-            {project.cover ? (
-              <ResponsiveImage
-                media={project.cover}
-                alt=""
-                sizes={
-                  large ? '(min-width: 1024px) 66vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
-                }
-                className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.06] motion-reduce:transition-none"
-              />
-            ) : (
-              <ProjectArtwork
-                slug={project.slug}
-                title={project.title}
-                className="h-full w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.06] motion-reduce:transition-none"
-              />
-            )}
-          </m.div>
-          {project.is_featured && (
-            <span className="absolute top-4 left-4 rounded-pill bg-highlight px-3 py-1 text-xs font-semibold text-plum-950">
-              {t.projects.featured}
-            </span>
-          )}
-          <span
-            aria-hidden="true"
-            className="absolute right-4 bottom-4 flex size-12 items-center justify-center rounded-full bg-accent text-plum-950 opacity-0 transition-[opacity,transform] duration-base group-hover:opacity-100 group-hover:-translate-y-1 group-focus-within:opacity-100"
-          >
-            <ArrowUpRight className="size-5" />
+            {name}
+          </Link>
+        </Heading>
+        {detail && <p className="mt-1.5 text-lg font-medium">{detail}</p>}
+        {project.summary && <p className="mt-4 line-clamp-4 leading-relaxed text-ink-muted">{project.summary}</p>}
+
+        {project.technologies.length > 0 && (
+          <p className="mt-4 text-sm leading-relaxed">
+            <span className="sr-only">{t.project.technologies}: </span>
+            <span>{project.technologies.map((technology) => technology.name).join(', ')}</span>
+          </p>
+        )}
+
+        <div className="mt-3 flex min-h-11 flex-wrap items-center gap-x-6 text-sm">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 inline-flex min-h-11 items-center gap-1 font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-ink"
+            >
+              {link.label}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+          ))}
+          <span className="text-ink-muted">
+            <StatusBadge status={project.project_status} />
           </span>
         </div>
-
-        <div className="flex flex-1 flex-col pt-4">
-          <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-            {project.category && <span>{project.category.name}</span>}
-            {project.category && year && <span aria-hidden="true">·</span>}
-            {year && <span>{year}</span>}
-            <span className="ml-auto">
-              <StatusBadge status={project.project_status} />
-            </span>
-          </div>
-
-          <Heading className={`mt-2 font-display leading-tight font-bold ${large ? 'text-2xl' : 'text-xl'}`}>
-            <Link
-              to={paths.project(locale, project.slug)}
-              viewTransition
-              className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none [&:focus-visible]:after:rounded-card [&:focus-visible]:after:outline-3 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-focus"
-            >
-              {project.title}
-            </Link>
-          </Heading>
-
-          {project.summary && <p className="mt-3 text-ink-muted">{project.summary}</p>}
-
-          {project.technologies.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t.project.technologies}>
-              {project.technologies.map((technology, i) => (
-                <li
-                  key={technology.slug}
-                  className="rounded-pill bg-ink/5 px-2.5 py-1 text-xs font-medium transition-transform duration-fast hover:scale-105"
-                  style={reduce ? undefined : { animationDelay: `${i * 40}ms` }}
-                >
-                  {technology.name}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {(isSafeUrl(project.demo_url) || isSafeUrl(project.repository_url)) && (
-            <div className="relative z-10 mt-auto flex flex-wrap gap-4 pt-5 text-sm font-medium">
-              {isSafeUrl(project.demo_url) && (
-                <a
-                  href={project.demo_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline inline-flex min-h-11 items-center gap-1 text-accent-ink"
-                >
-                  {t.projects.demo}
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
-              )}
-              {isSafeUrl(project.repository_url) && (
-                <a
-                  href={project.repository_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline inline-flex min-h-11 items-center gap-1 text-accent-ink"
-                >
-                  {t.projects.repository}
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-      </article>
-    </Tilt>
+      </div>
+    </article>
   )
 }

@@ -23,7 +23,7 @@ export function ProjectPreviewPage() {
 
   return (
     <>
-      <div className="sticky top-16 z-10 -mx-4 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-butter-300/80 px-4 py-3 backdrop-blur-sm sm:-mx-8 sm:px-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <Link to={`/admin/projectos/${id}`} className="inline-flex items-center gap-1 text-sm font-medium">
           <ArrowLeft aria-hidden="true" className="size-4" />
           Voltar à edição
@@ -49,7 +49,7 @@ export function ProjectPreviewPage() {
       ) : preview.isError ? (
         <ErrorBlock message={preview.error.message} onRetry={() => void preview.refetch()} />
       ) : (
-        <div className="-mx-4 overflow-hidden rounded-2xl border border-line bg-surface sm:mx-0">
+        <div className="-mx-4 overflow-x-clip rounded-[1.75rem] border border-line bg-surface py-3 [--stack-top:6rem] sm:mx-0">
           <LocaleProvider locale={locale}>
             <ProjectDetail project={preview.data} preview />
           </LocaleProvider>

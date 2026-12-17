@@ -1,0 +1,340 @@
+[
+    {
+        "slug": "confylar-website",
+        "category": "desenvolvimento-web",
+        "publication_status": "published",
+        "project_status": "in_progress",
+        "is_featured": false,
+        "sort_order": 0,
+        "demo_url": "https://confylar.co.mz/",
+        "title": {
+            "en": "ConfyLar — Institutional Website",
+            "pt": "ConfyLar — Website Institucional"
+        },
+        "summary": {
+            "en": "ConfyLar's institutional website, developed to showcase home service offerings, connect families with professionals and direct users to the mobile platform, where the complete service experience takes place.",
+            "pt": "Website institucional da ConfyLar, desenvolvido para apresentar os serviços de apoio ao lar, aproximar famílias e profissionais e encaminhar os utilizadores para a plataforma móvel, onde decorre a experiência completa de utilização dos serviços."
+        },
+        "description": {
+            "en": "The ConfyLar website is the platform's main institutional digital presence, designed to facilitate connections between families and domestic service professionals in Mozambique.\n\nThe project involved developing a website that presents ConfyLar's identity, services and the processes involved in requesting and providing services.\n\nThe platform provides information about different service categories, including domestic workers, nannies, elderly caregivers, gardeners, drivers and housekeepers.\n\nThe website features dedicated sections for clients and professionals, explaining the platform's benefits, registration procedures and the steps required to use its services. It also includes frequently asked questions, contact information, institutional content and legal documentation.\n\nOne of its main purposes is to direct visitors to the mobile application, where the complete registration, request management, communication and service tracking processes take place.\n\nThe result is a digital presence that centralises ConfyLar's information, makes its services easier to discover and provides an organised entry point for the platform's different audiences.",
+            "pt": "O website da ConfyLar é a principal presença digital institucional da plataforma, criada para facilitar a ligação entre famílias e profissionais de serviços domésticos em Moçambique.\n\nO projecto consistiu no desenvolvimento de um website que apresenta a identidade da ConfyLar, os seus serviços e a forma como funciona o processo de contratação e prestação de serviços.\n\nA plataforma disponibiliza informações sobre diferentes categorias de serviços, incluindo empregadas domésticas, babás, cuidadores de idosos, jardineiros, motoristas e governantas.\n\nO website possui áreas específicas para clientes e profissionais, explicando as vantagens da plataforma, os procedimentos de adesão e as etapas necessárias para utilizar os serviços. Integra também uma secção de perguntas frequentes, contactos, informações institucionais e documentação legal.\n\nUma das suas principais funções é encaminhar os visitantes para a aplicação móvel, onde são realizados os processos completos de registo, gestão de pedidos, comunicação e acompanhamento dos serviços.\n\nO resultado é uma presença digital que centraliza a informação da ConfyLar, facilita a descoberta dos serviços e estabelece um ponto de entrada organizado para os diferentes públicos da plataforma."
+        },
+        "problem": {
+            "en": "Finding trustworthy professionals for domestic services can involve uncertainty, informal recommendations and difficulties in identifying qualified service providers.\n\nConfyLar addresses this situation through a platform that organises connections between families and professionals, establishing processes for verification, transparency and support.\n\nThis created the need for a digital presence that introduces the organisation, explains its services and guides different audiences on how to join and use the platform.",
+            "pt": "A procura de profissionais de confiança para a realização de serviços domésticos pode envolver incertezas, recomendações informais e dificuldades na identificação de prestadores qualificados.\n\nA ConfyLar procura responder a esta realidade através de uma plataforma que organiza a ligação entre famílias e profissionais, estabelecendo processos de verificação, transparência e acompanhamento.\n\nNeste contexto, surgiu a necessidade de desenvolver uma presença digital que apresentasse a organização, explicasse os seus serviços e orientasse os diferentes públicos sobre como aderir e utilizar a plataforma."
+        },
+        "contribution": {
+            "en": "Responsible for developing ConfyLar's institutional website, working on the implementation of the platform's digital presence.\n\nI worked on page structure, information organisation, presentation of different service categories and navigation flows for clients and professionals.\n\nThe work also involved implementing navigation towards the mobile application, calls to action, informational sections, frequently asked questions and contact channels.\n\nMy focus was on providing a clear browsing experience consistent with the platform's visual identity and objectives.",
+            "pt": "Responsável pelo desenvolvimento do website institucional da ConfyLar, trabalhando na implementação da presença digital da plataforma.\n\nParticipei na estruturação das páginas, organização da informação, apresentação das diferentes categorias de serviços e criação dos percursos de navegação destinados a clientes e profissionais.\n\nO trabalho envolveu também a implementação dos mecanismos de encaminhamento para a aplicação móvel, chamadas à acção, secções informativas, perguntas frequentes e canais de contacto.\n\nProcurei garantir uma experiência de navegação clara e coerente com a identidade visual e os objectivos da plataforma."
+        },
+        "challenges": {
+            "en": "One of the main challenges was organising information for a platform serving two distinct audiences: families looking for domestic services and professionals seeking work opportunities.\n\nIt was necessary to establish dedicated navigation flows for each audience, present different service categories clearly and explain how the platform works without overwhelming the browsing experience.\n\nAnother important aspect was establishing a clear distinction between the institutional website's responsibilities and the operational functionality of the mobile application.",
+            "pt": "Um dos principais desafios consistiu em organizar a informação de uma plataforma que serve dois públicos distintos: famílias que procuram serviços domésticos e profissionais que procuram oportunidades de trabalho.\n\nFoi necessário estruturar percursos de navegação próprios para cada público, apresentar diferentes categorias de serviços de forma clara e explicar o funcionamento da plataforma sem sobrecarregar a experiência de navegação.\n\nOutro aspecto importante foi estabelecer uma separação clara entre as responsabilidades do website institucional e as funcionalidades operacionais da aplicação móvel."
+        },
+        "features": {
+            "en": [
+                "Institutional homepage",
+                "ConfyLar overview",
+                "Domestic services catalogue",
+                "Service category details",
+                "Dedicated section for clients",
+                "Dedicated section for professionals",
+                "Platform workflow presentation",
+                "Benefits for clients",
+                "Opportunities for professionals",
+                "Client registration initiation",
+                "Professional registration initiation",
+                "Mobile application redirection",
+                "App store links integration",
+                "Searchable and categorised FAQ",
+                "Contact form",
+                "Institutional information",
+                "Terms and conditions",
+                "Privacy policy",
+                "Mobile application privacy policy",
+                "Account deletion request"
+            ],
+            "pt": [
+                "Página inicial institucional",
+                "Apresentação da ConfyLar",
+                "Catálogo de serviços domésticos",
+                "Detalhes das categorias de serviços",
+                "Secção dedicada a clientes",
+                "Secção dedicada a profissionais",
+                "Explicação do funcionamento da plataforma",
+                "Apresentação das vantagens para clientes",
+                "Apresentação das oportunidades para profissionais",
+                "Início de registo de clientes",
+                "Início de registo de profissionais",
+                "Encaminhamento para a aplicação móvel",
+                "Integração com ligações das lojas de aplicações",
+                "Perguntas frequentes com pesquisa e categorias",
+                "Formulário de contacto",
+                "Informações institucionais",
+                "Termos e condições",
+                "Política de privacidade",
+                "Política de privacidade da aplicação",
+                "Pedido de eliminação de conta"
+            ]
+        },
+        "seo_title": {
+            "en": "ConfyLar | Trusted Home Services and Professionals",
+            "pt": "ConfyLar | Profissionais e Serviços para o seu Lar"
+        },
+        "seo_description": {
+            "en": "Discover ConfyLar, the platform connecting families with trusted professionals for domestic services, childcare, gardening and more.",
+            "pt": "Conheça a ConfyLar, a plataforma que aproxima famílias e profissionais de confiança para serviços domésticos, cuidados infantis, jardinagem e muito mais."
+        },
+        "technologies": [
+            "React",
+            "TypeScript",
+            "Tailwind CSS"
+        ]
+    },
+    {
+        "slug": "master-key-executive-academy",
+        "category": "desenvolvimento-web",
+        "publication_status": "published",
+        "project_status": "in_progress",
+        "is_featured": false,
+        "sort_order": 1,
+        "demo_url": "https://masterkey.co.mz/",
+        "title": {
+            "en": "Master Key Executive Academy — Institutional Website",
+            "pt": "Master Key Executive Academy — Website Institucional"
+        },
+        "summary": {
+            "en": "Development of the institutional website for Master Key Executive Academy, a Mozambican executive academy focused on developing leaders and organisations through coaching, mentoring, executive training and consulting.",
+            "pt": "Desenvolvimento do website institucional da Master Key Executive Academy, uma academia executiva moçambicana dedicada ao desenvolvimento de líderes e organizações, com serviços de coaching, mentoria, formação executiva e consultoria."
+        },
+        "description": {
+            "en": "Master Key Executive Academy is a Mozambican executive academy focused on personal, professional and organisational development, with an emphasis on leadership development and strengthening organisations.\n\nThe project involved developing the academy's institutional website, establishing a professional digital presence to introduce the organisation, communicate its value proposition and showcase its services.\n\nThe website organises institutional information and the different programmes offered, including executive coaching and mentoring, professional training and organisational consulting. It also presents the academy's mission, vision, values and the MASTER Model, its leadership development methodology.\n\nThe platform also provides direct communication channels through WhatsApp and email, training information, an activities gallery and newsletter subscription.\n\nThe result is a structured digital presence designed to strengthen the organisation's identity, improve access to information and connect potential clients with Master Key's services.",
+            "pt": "A Master Key Executive Academy é uma academia executiva moçambicana dedicada ao desenvolvimento pessoal, profissional e organizacional, com foco na formação de líderes e no fortalecimento das organizações.\n\nO projecto consistiu no desenvolvimento do website institucional da academia, criando uma presença digital profissional para apresentar a organização, comunicar a sua proposta de valor e dar a conhecer os seus serviços.\n\nO website organiza a informação institucional e os diferentes programas oferecidos, incluindo coaching e mentoria executiva, formação profissional e consultoria organizacional. Apresenta igualmente a missão, visão, princípios e o Modelo MASTER, metodologia de desenvolvimento de competências de liderança adoptada pela academia.\n\nA plataforma disponibiliza ainda canais de comunicação directa, através de WhatsApp e email, informações sobre formações, galeria de actividades e subscrição de newsletter.\n\nO resultado é uma presença digital estruturada para reforçar a identidade da organização, facilitar o acesso à informação e aproximar potenciais clientes dos serviços disponibilizados pela Master Key."
+        },
+        "features": {
+            "en": [
+                "Institutional homepage",
+                "Organisation overview",
+                "Mission, vision and values",
+                "Coaching and mentoring services presentation",
+                "Executive training catalogue",
+                "Training programme organisation and presentation",
+                "Organisational consulting presentation",
+                "MASTER Model presentation",
+                "Events and activities gallery",
+                "Training information",
+                "WhatsApp integration",
+                "Email contact",
+                "Social media links",
+                "Newsletter subscription form",
+                "Privacy policy",
+                "Navigation between institutional pages"
+            ],
+            "pt": [
+                "Página inicial institucional",
+                "Apresentação da organização",
+                "Missão, visão e valores",
+                "Apresentação dos serviços de coaching e mentoria",
+                "Catálogo de formações executivas",
+                "Organização e apresentação de programas de formação",
+                "Apresentação da consultoria organizacional",
+                "Apresentação do Modelo MASTER",
+                "Galeria de encontros e actividades",
+                "Informações sobre formações",
+                "Integração com WhatsApp",
+                "Contacto por email",
+                "Ligações às redes sociais",
+                "Formulário de subscrição de newsletter",
+                "Política de privacidade",
+                "Navegação entre páginas institucionais"
+            ]
+        },
+        "seo_title": {
+            "en": "Master Key Executive Academy | Institutional Website",
+            "pt": "Master Key Executive Academy | Website Institucional"
+        },
+        "seo_description": {
+            "en": "Institutional website for Master Key Executive Academy, showcasing coaching, mentoring, executive training and consulting services in Mozambique.",
+            "pt": "Website institucional da Master Key Executive Academy, desenvolvido para apresentar serviços de coaching, mentoria, formação executiva e consultoria em Moçambique."
+        },
+        "technologies": [
+            "React",
+            "TypeScript",
+            "Lenis",
+            "CSS Modules"
+        ]
+    },
+    {
+        "slug": "sisaep-upm",
+        "category": "sistemas-de-gestao",
+        "publication_status": "published",
+        "project_status": "in_progress",
+        "is_featured": false,
+        "sort_order": 2,
+        "started_at": "2026-08-13",
+        "title": {
+            "en": "SISAEP-UPM — Research Ethics Submission and Review System",
+            "pt": "SISAEP-UPM — Sistema de Submissão e Avaliação Ética de Projectos"
+        },
+        "summary": {
+            "en": "Web platform for the Research Ethics Committee of Universidade Pedagógica de Maputo to receive, screen, review and decide on research projects, from submission to the final opinion",
+            "pt": "Plataforma web para o Comité de Ética em Pesquisa da Universidade Pedagógica de Maputo receber, triar, avaliar e decidir projectos de investigação, desde a submissão até ao parecer final."
+        },
+        "description": {
+            "en": "SISAEP-UPM follows a research project through every stage of the ethics review. Applicants register, fill in the project, attach the required documents and submit it, receiving a protocol number. The secretariat screens the documents and can send the project back with pending items and a deadline. The chair distributes an anonymised version to reviewers, who submit their opinions. The committee records its decision and issues the final opinion, which reaches the applicant by e-mail. Each role has its own dashboard and only sees the actions that belong to it.",
+            "pt": "O SISAEP-UPM acompanha um projecto de investigação em todas as fases da avaliação ética. O proponente regista-se, preenche o projecto, anexa os documentos exigidos e submete-o, recebendo um número de protocolo. O secretariado faz a triagem documental e pode devolver o projecto com pendências e prazo. A presidência distribui uma versão sem identificação aos avaliadores, que emitem o parecer. O CEP regista a deliberação e emite o parecer final, enviado ao proponente por e-mail. Cada perfil tem o seu painel e só vê as acções que lhe competem."
+        },
+        "solution": {
+            "en": "A Laravel application with roles and permissions that the administrator can configure. Projects move through well-defined states: draft, submitted, under analysis, pending correction, under review and decided. Every change is recorded in the history and notifies the applicant. Distribution uses an anonymised proposal, and e-mails to reviewers contain no applicant data. The applicant only learns the committee’s decision when opening the final opinion.",
+            "pt": "Uma aplicação Laravel com perfis e permissões configuráveis pelo administrador. O projecto passa por estados bem definidos: rascunho, submetido, em análise, pendente de correcção, em avaliação e decidido. Cada mudança fica registada no histórico e avisa o proponente. A distribuição usa uma proposta anonimizada e os e-mails aos avaliadores não incluem dados do proponente. A decisão do CEP só é conhecida pelo proponente quando abre o parecer final."
+        },
+        "contribution": {
+            "en": "Full-stack development",
+            "pt": "Desenvolvimento full-stack"
+        },
+        "features": {
+            "en": [
+                "Project submission",
+                "Processing workflow",
+                "Ethical review",
+                "Deliberation",
+                "Follow-up"
+            ],
+            "pt": [
+                "Submissão de projectos",
+                "Tramitação",
+                "Avaliação ética",
+                "Deliberação",
+                "Acompanhamento"
+            ]
+        },
+        "seo_title": {
+            "en": "SISAEP-UPM — Research Ethics Submission and Review System",
+            "pt": "SISAEP-UPM — Sistema de Submissão e Avaliação Ética de Projectos"
+        },
+        "seo_description": {
+            "en": "Web platform for the Research Ethics Committee of Universidade Pedagógica de Maputo to receive, screen, review and decide on research projects, from submission to the final opinion",
+            "pt": "Plataforma web para o Comité de Ética em Pesquisa da Universidade Pedagógica de Maputo receber, triar, avaliar e decidir projectos de investigação, desde a submissão até ao parecer final."
+        },
+        "internal_notes": "Descrever problema, actores e fluxos. Confirmar estado de implementação, tecnologias e contribuição antes de publicar.",
+        "technologies": [
+            "CSS",
+            "Git",
+            "Figma",
+            "GitHub",
+            "HTML",
+            "JavaScript",
+            "Laravel",
+            "PostgreSQL",
+            "PHP"
+        ]
+    },
+    {
+        "slug": "sivo-ademo",
+        "category": "desenvolvimento-web",
+        "publication_status": "published",
+        "project_status": "in_progress",
+        "is_featured": false,
+        "sort_order": 4,
+        "started_at": "2026-06-20",
+        "title": {
+            "en": "SIVO ADEMO — Electoral Voting System",
+            "pt": "SIVO ADEMO — Sistema de Votação Eleitoral"
+        },
+        "summary": {
+            "en": "Web platform for running the internal elections of ADEMO (Association of Disabled People of Mozambique): preparation, online and in-person voting, consolidated counting and auditing.",
+            "pt": "Plataforma web para organizar as eleições internas da ADEMO (Associação dos Deficientes de Moçambique): preparação, votação online e presencial, apuramento consolidado e auditoria."
+        },
+        "description": {
+            "en": "SIVO ADEMO is a web application made of a Laravel API and a React interface. It covers the election process end to end: registering delegations, bodies, positions and members; creating elections with an authorised team (electoral commission and observers); candidacies with photo and supporting document; defining eligible voters; online voting with a receipt; recording in-person vote totals; and publishing a single result that combines both channels.\n\nThe system has four roles (administrator, electoral commission, observer and voter), each with its own navigation and permissions. Important changes reach other users in real time, and access and password-recovery emails are sent in the background.",
+            "pt": "O SIVO ADEMO é uma aplicação web composta por uma API em Laravel e uma interface em React. Cobre o processo eleitoral de ponta a ponta: registo de delegações, órgãos, cargos e membros; criação de eleições com equipa autorizada (comissão e fiscais); candidaturas com fotografia e documento; definição dos eleitores autorizados; votação online com comprovativo; registo dos totais da votação presencial; e publicação de um resultado único que soma os dois canais.\n\nO sistema tem quatro perfis (administrador, comissão eleitoral, fiscal e eleitor), cada um com a sua navegação e as suas permissões. As alterações importantes chegam aos outros utilizadores em tempo real, e os emails de acesso e de recuperação de palavra-passe são enviados em segundo plano."
+        },
+        "solution": {
+            "en": "Each election is a single entity, even when hybrid. Online votes are stored without a direct link to the voter: participation is tracked with a hashed identifier, and each voter receives a receipt code. In-person votes are entered as per-candidate totals recorded by the commission. The final result adds both channels.\n\nA scheduled command opens and closes elections at the set time. Candidate documents are kept in private storage and can only be downloaded through signed, time-limited links. An audit log records sensitive operations.",
+            "pt": "Cada eleição é única, mesmo quando é híbrida. Os votos online são guardados sem ligação directa ao eleitor: o controlo de participação usa um identificador cifrado, e cada eleitor recebe um código de comprovativo. Os votos presenciais entram como totais por candidato, registados pela comissão. O resultado final soma os dois canais.\n\nUm comando agendado abre e encerra as eleições à hora marcada. Os documentos dos candidatos ficam em armazenamento privado e só se descarregam por ligações assinadas e temporárias. Um registo de auditoria guarda as operações sensíveis."
+        },
+        "contribution": {
+            "en": "Full-stack development",
+            "pt": "Desenvolvimento full-stack"
+        },
+        "seo_title": {
+            "en": "SIVO ADEMO — Electoral voting system built with Laravel and React",
+            "pt": "SIVO ADEMO — Sistema de votação eleitoral em Laravel e React"
+        },
+        "seo_description": {
+            "en": "Web system for ADEMO internal elections, with online and in-person voting, consolidated counting, real-time updates and auditing.",
+            "pt": "Sistema web para eleições internas da ADEMO, com votação online e presencial, apuramento consolidado, tempo real e auditoria."
+        },
+        "technologies": [
+            "CSS",
+            "HTML",
+            "GitHub",
+            "Git",
+            "Figma",
+            "Laravel",
+            "PostgreSQL",
+            "PHP",
+            "React",
+            "JavaScript",
+            "Nginx"
+        ]
+    },
+    {
+        "slug": "confylar",
+        "category": "plataformas-digitais",
+        "publication_status": "draft",
+        "is_featured": false,
+        "sort_order": 0,
+        "title": {
+            "en": "ConfyLar",
+            "pt": "ConfyLar"
+        },
+        "summary": {
+            "en": "Platform connecting families with childcare professionals, with mobile experiences, a web interface and a back office.",
+            "pt": "Plataforma que liga famílias a profissionais de cuidados infantis, com experiências móveis, interface web e backoffice."
+        },
+        "features": {
+            "en": [
+                "Request management",
+                "Matching needs with professionals",
+                "Interviews",
+                "Contracts",
+                "Notifications"
+            ],
+            "pt": [
+                "Gestão de pedidos",
+                "Correspondência entre necessidades e profissionais",
+                "Entrevistas",
+                "Contratos",
+                "Notificações"
+            ]
+        },
+        "internal_notes": "Confirmar estado, contribuição pessoal e quais funcionalidades do conceito estão implementadas. Não divulgar dados privados ou confidenciais.",
+        "technologies": [
+            "React",
+            "React Native",
+            "Node.js",
+            "TypeScript",
+            "Express",
+            "PostgreSQL",
+            "Drizzle ORM"
+        ]
+    },
+    {
+        "slug": "ademo-votacao-eleitoral",
+        "category": "sistemas-de-gestao",
+        "publication_status": "draft",
+        "is_featured": false,
+        "sort_order": 2,
+        "title": {
+            "en": "ADEMO — Electoral Voting System",
+            "pt": "ADEMO — Sistema de Votação Eleitoral"
+        },
+        "summary": {
+            "en": "System supporting ADEMO’s electoral processes.",
+            "pt": "Sistema relacionado com os processos eleitorais da ADEMO."
+        },
+        "internal_notes": "Funcionalidades a confirmar: gestão eleitoral, participação de eleitores, controlo de estados de votação, apresentação de resultados. Confirmar também tecnologias e estado.",
+        "technologies": []
+    }
+]

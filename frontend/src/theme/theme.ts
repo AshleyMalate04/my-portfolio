@@ -29,7 +29,7 @@ export function writeTheme(theme: Theme): void {
   }
 }
 
-const THEME_COLOR = { light: '#F7F1E8', dark: '#241521' } as const
+const THEME_COLOR = { light: '#F4F0E8', dark: '#1A120B' } as const
 
 /** Aplica o tema no elemento raiz, antes ou depois da hidratação. */
 export function applyTheme(theme: Theme): void {

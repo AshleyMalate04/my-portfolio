@@ -9,7 +9,8 @@ use Illuminate\Database\Seeder;
  *
  * - Não cria utilizadores nem credenciais: use "php artisan admin:create".
  * - Usa firstOrCreate: voltar a executar não substitui alterações feitas no backoffice.
- * - Projectos e serviços ficam em rascunho até serem confirmados e publicados.
+ * - Projectos publicados vêm de seeders/data/projects.json; serviços ficam em rascunho.
+ * - Imagens, contactos e CV não são semeados: carregam-se no backoffice.
  */
 class DatabaseSeeder extends Seeder
 {
@@ -18,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SiteSettingSeeder::class,
             ProfileSeeder::class,
+            SocialLinkSeeder::class,
             SkillSeeder::class,
             JourneySeeder::class,
             ServiceSeeder::class,

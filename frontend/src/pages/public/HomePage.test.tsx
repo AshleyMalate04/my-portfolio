@@ -25,9 +25,9 @@ describe('home page', () => {
 
     renderApp('/')
 
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Ashley.da Amena Mario Malate')
-    expect(screen.getAllByText('Estudante de Informática e desenvolvedora de software').length).toBeGreaterThan(0)
-    expect(screen.getByRole('heading', { name: 'O que uso no dia-a-dia.' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Ashley da Amena Mario Malate')
+    expect(screen.getByText('Apresentação curta de teste.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Com que trabalho' })).toBeInTheDocument()
     expect(screen.getByText('React')).toBeInTheDocument()
     expect(screen.getByText('Compreender o problema')).toBeInTheDocument()
 
@@ -47,14 +47,14 @@ describe('home page', () => {
     expect(within(nav).queryByRole('link', { name: 'Competências' })).not.toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Contacto' })).toBeInTheDocument()
 
-    expect(screen.queryByRole('heading', { name: 'Palavras de quem já trabalhou comigo.' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Como posso ajudar.' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Quem já trabalhou comigo' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'O que faço' })).not.toBeInTheDocument()
     // Sem projectos publicados: a secção não aparece e não há botão para uma secção vazia.
-    expect(screen.queryByRole('heading', { name: 'O que já construí.' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Projectos' })).not.toBeInTheDocument()
     expect(within(nav).queryByRole('link', { name: 'Projectos' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Ver projectos/ })).not.toBeInTheDocument()
     // Sem CV configurado, não há ligação de download.
-    expect(screen.queryByRole('link', { name: /Descarregar o meu CV/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Descarregar o CV/ })).not.toBeInTheDocument()
   })
 
   it('shows projects, only real links and the CV when configured', async () => {
@@ -82,27 +82,23 @@ describe('home page', () => {
 
     expect(await screen.findByRole('link', { name: 'SISAEP-UPM' })).toHaveAttribute('href', '/projectos/sisaep-upm')
     expect(screen.getByRole('link', { name: /Ver projectos/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Descarregar o meu CV/ })).toHaveAttribute(
-      'href',
-      'https://example.com/cv.pdf',
-    )
+    for (const link of screen.getAllByRole('link', { name: /Descarregar o CV/ })) {
+      expect(link).toHaveAttribute('href', 'https://example.com/cv.pdf')
+    }
     expect(screen.getAllByRole('link', { name: /Ver online/ })).toHaveLength(1)
     // URLs com esquemas perigosos nunca são renderizadas.
     expect(screen.queryByRole('link', { name: /Código/ })).not.toBeInTheDocument()
     expect(screen.getAllByText('Em construção').length).toBeGreaterThan(0)
   })
 
-  it('shows two projects on the home page and a link to the rest', async () => {
+  it('shows only three projects and links to the full list when there are more', async () => {
+    const project = (slug: string, title: string) => ({ ...projectSummaryFixture, slug, title })
     mockApi({
       'GET /home': {
         data: homeFixture({
           projects: {
-            items: [
-              projectSummaryFixture,
-              { ...projectSummaryFixture, slug: 'confylar', title: 'ConfyLar' },
-              { ...projectSummaryFixture, slug: 'terceiro', title: 'Terceiro' },
-            ],
-            total: 3,
+            items: [projectSummaryFixture, project('b', 'Segundo'), project('c', 'Terceiro'), project('d', 'Quarto')],
+            total: 4,
           },
         }),
       },
@@ -111,9 +107,44 @@ describe('home page', () => {
     renderApp('/')
 
     expect(await screen.findByRole('link', { name: 'SISAEP-UPM' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'ConfyLar' })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Terceiro' })).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Ver todos os projectos/ })).toHaveAttribute('href', '/projectos')
+    expect(screen.getByRole('link', { name: 'Terceiro' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Quarto' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ver todos os projectos' })).toHaveAttribute('href', '/projectos')
+  })
+
+  it('highlights one area of skills without hiding the others', async () => {
+    const category = (slug: string, name: string, skill: string) => ({
+      slug,
+      name,
+      description: null,
+      skills: [{ name: skill, description: null, technology: null }],
+    })
+    mockApi({
+      'GET /home': {
+        data: homeFixture({ skills: [category('frontend', 'Frontend', 'React'), category('dados', 'Dados', 'MySQL')] }),
+      },
+    })
+
+    renderApp('/')
+
+    const button = await screen.findByRole('button', { name: 'Frontend' })
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(button)
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('React')).toBeInTheDocument()
+    expect(screen.getByText('MySQL')).toBeInTheDocument()
+  })
+
+  it('opens with the hero phrase when there is one', async () => {
+    mockApi({
+      'GET /home': {
+        data: homeFixture({ profile: { ...homeFixture().profile!, hero_phrases: ['Uma frase de teste.'] } }),
+      },
+    })
+
+    renderApp('/')
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Uma frase de teste.' })).toBeInTheDocument()
   })
 
   it('shows availability only when the API provides it', async () => {
@@ -186,16 +217,19 @@ describe('home page', () => {
       await screen.findByRole('heading', { level: 2, name: 'Cada bom sistema começa com uma boa conversa.' }),
     ).toBeInTheDocument()
     const links = screen.getAllByRole('link').map((link) => link.textContent)
-    const order = ['WhatsApp', 'LinkedIn', 'GitHub', 'Email'].map((label) =>
+    const order = ['Escrever no WhatsApp', 'Email', 'LinkedIn', 'GitHub'].map((label) =>
       links.findIndex((text) => text?.startsWith(label)),
     )
     expect(order.every((position) => position >= 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
 
-    expect(screen.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', 'https://wa.me/258840000000')
+    // O WhatsApp está na abertura e no contacto: os dois vão para o mesmo número.
+    for (const link of screen.getAllByRole('link', { name: /WhatsApp/ })) {
+      expect(link).toHaveAttribute('href', 'https://wa.me/258840000000')
+    }
     expect(screen.getByRole('link', { name: /LinkedIn/ })).toHaveTextContent('linkedin.com/in/exemplo')
     expect(screen.getByRole('link', { name: /Email/ })).toHaveAttribute('href', 'mailto:ashley@example.com')
-    expect(screen.getByRole('link', { name: /Descarregar o meu CV/ })).toHaveAttribute('download')
+    expect(screen.getAllByRole('link', { name: /Descarregar o CV/ }).at(-1)).toHaveAttribute('download')
 
     expect(screen.queryByRole('button', { name: /Enviar mensagem/ })).not.toBeInTheDocument()
     expect(document.querySelector('footer')).toBeNull()

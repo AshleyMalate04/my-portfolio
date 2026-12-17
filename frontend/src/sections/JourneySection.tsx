@@ -18,7 +18,7 @@ interface TimelineEntry {
 }
 
 /** Percurso: formação, experiência e certificações. Datas só quando existem. */
-export function JourneySection({ journey, surface = 'base' }: { journey: Journey; surface?: 'base' | 'alt' }) {
+export function JourneySection({ journey }: { journey: Journey }) {
   const { locale, t } = useLocale()
   const current = t.journey.current
 
@@ -68,30 +68,18 @@ export function JourneySection({ journey, surface = 'base' }: { journey: Journey
     <section
       id={sectionIds[locale].journey}
       aria-labelledby="journey-title"
-      className={`relative scroll-mt-20 py-12 sm:py-16 ${surface === 'alt' ? 'bg-surface-alt' : 'bg-surface'}`}
+      className="scroll-mt-12 bg-surface py-20 sm:py-28"
     >
       <div className="mx-auto max-w-content px-4 sm:px-6">
-        <SectionHeader title={t.journey.title} id="journey-title" />
+        <SectionHeader title={t.journey.title} id="journey-title" className="mb-12" />
 
         <div className="grid gap-14">
           {groups.map((group) => (
             <div key={group.key} className="grid gap-6 lg:grid-cols-12">
-              <h3 className="font-mono text-xs tracking-[0.16em] text-accent-ink uppercase lg:col-span-3 lg:pt-2">
-                {group.title}
-              </h3>
-              <ol className="relative border-l border-ink/15 lg:col-span-9">
+              <h3 className="text-ink-muted lg:col-span-3 lg:pt-1">{group.title}</h3>
+              <ol className="lg:col-span-9">
                 {group.entries.map((entry, i) => (
-                  <Reveal
-                    as="li"
-                    from="left"
-                    key={entry.key}
-                    delay={i * 0.05}
-                    className="relative pb-10 pl-8 last:pb-0"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute top-2.5 -left-[5px] size-[9px] rounded-full bg-accent ring-4 ${surface === 'alt' ? 'ring-surface-alt' : 'ring-surface'}`}
-                    />
+                  <Reveal as="li" key={entry.key} delay={i * 0.05} className="border-t border-line py-6">
                     <TimelineMeta period={entry.period} tag={entry.tag} />
                     <p className="mt-2 font-display text-xl leading-tight font-bold">{entry.title}</p>
                     <p className="mt-1 text-ink-muted">{entry.subtitle}</p>
@@ -129,9 +117,9 @@ function TimelineMeta({ period, tag }: { period: string | null; tag?: string }):
   if (!period && !tag) return null
 
   return (
-    <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
+    <p className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
       {period && <span>{period}</span>}
-      {tag && <span className="rounded-pill bg-lavender-300/40 px-2 py-0.5 text-plum-950">{tag}</span>}
+      {tag && <span>{tag}</span>}
     </p>
   )
 }
